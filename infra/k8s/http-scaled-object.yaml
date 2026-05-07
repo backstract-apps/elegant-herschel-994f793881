@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: elegant-herschel-994f793881-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-1-backstractelb-92ace7-coll-c896d70139e249d3b7d62e7d422cc7b6/ # e.g. /infallible-naveen-... elegant-herschel-994f793881/
+  scaleTargetRef:
+    name: elegant-herschel-994f793881-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: elegant-herschel-994f793881-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
